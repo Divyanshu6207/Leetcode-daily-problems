@@ -1,0 +1,19 @@
+class Solution {
+    private:
+    int maxSumDivThreeHelper(vector<int>& nums,int idx,int res,int n){
+        
+        if(idx==n) return res;
+        int take=0;
+        if((nums[idx]+res)%3==0){
+            take=maxSumDivThreeHelper(nums,idx+1,res,n);
+        }
+        int notTake=maxSumDivThreeHelper(nums,idx+1,res,n);
+        return res=res+max(take,notTake);
+    }
+
+public:
+    int maxSumDivThree(vector<int>& nums) {
+        int n=nums.size();
+        return maxSumDivThreeHelper(nums,0,0,n);
+    }
+};
